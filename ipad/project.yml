@@ -1,0 +1,33 @@
+name: DuetPad
+options:
+  bundleIdPrefix: se.duet
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DuetPad:
+    type: application
+    platform: iOS
+    sources: [DuetPad]
+    scheme: {}
+    info:
+      path: DuetPad/Info.plist
+      properties:
+        CFBundleDisplayName: DuetPad
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+        NSLocalNetworkUsageDescription: DuetPad tar emot skärmbilden från din dator.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: se.duet.DuetPad
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO

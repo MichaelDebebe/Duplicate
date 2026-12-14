@@ -1,0 +1,6 @@
+bin/
+obj/
+ipad/build/
+ipad/*.xcodeproj/
+ipad/DuetPad/Info.plist
+*.ipa
