@@ -1,4 +1,4 @@
-# DuetPad – använd iPaden som extra skärm till Windows
+# Duplicate – använd iPaden som extra skärm till Windows
 
 Egen app i stil med Duet Display. iPaden kopplas in med USB‑C-kabel och blir en riktig
 extra skärm i Windows, med touch (scrolla, nyp, tryck) tillbaka till datorn.
