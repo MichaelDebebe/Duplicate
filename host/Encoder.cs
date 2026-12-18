@@ -22,8 +22,10 @@ public sealed class Encoder : IDisposable
                 codecArgs = "-c:v h264_nvenc -preset p1 -tune ull -zerolatency 1 -rc cbr -profile:v main";
                 break;
             case "h264_amf":
-                filter = capture;
-                codecArgs = "-c:v h264_amf -usage ultralowlatency -quality speed -header_insertion_mode idr -profile:v main";
+                // AMF fails on ddagrab's GPU textures (SubmitInput error 18 = DirectX failed),
+                // so frames go through system memory as NV12 first. Cheap at desktop resolutions.
+                filter = capture + ",hwdownload,format=bgra,format=nv12";
+                codecArgs = $"-c:v h264_amf -usage ultralowlatency -quality speed -rc cbr -profile:v main -header_spacing {fps * 2}";
                 break;
             case "h264_qsv":
                 filter = capture + ",hwdownload,format=bgra,format=nv12";

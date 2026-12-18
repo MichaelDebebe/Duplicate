@@ -13,9 +13,22 @@ foreach (var d in displays)
     Console.WriteLine($"  [{d.Index}] {d.DeviceName}  {d.Width}x{d.Height} @ ({d.Left},{d.Top})  ({d.Adapter})");
 if (opts.ListOnly) return 0;
 
-var display = opts.DisplayIndex is int idx && idx >= 0 && idx < displays.Count
-    ? displays[idx]
-    : displays.LastOrDefault(); // the virtual display is normally added last
+DisplayOutput? display;
+if (opts.DisplayIndex is int idx)
+{
+    if (idx < 0 || idx >= displays.Count)
+    {
+        Console.WriteLine($"Skärm [{idx}] finns inte. Är den virtuella skärmen på och står Windows i läget Utöka (Windows+P)?");
+        return 1;
+    }
+    display = displays[idx];
+}
+else
+{
+    display = displays.LastOrDefault(); // the virtual display is normally added last
+    if (displays.Count == 1)
+        Console.WriteLine("Bara en skärm hittades, så iPaden speglar huvudskärmen. Tryck Windows+P och välj Utöka för att få skärm 2.");
+}
 if (display == null) { Console.WriteLine("Hittade ingen skärm."); return 1; }
 Console.WriteLine($"Skickar skärm [{display.Index}] {display.DeviceName} {display.Width}x{display.Height}");
 Console.WriteLine("Tryck Ctrl+C för att avsluta.\n");
@@ -106,7 +119,11 @@ static void RunSession(TcpClient client, DisplayOutput display, Options opts, To
             }
         }
         catch { }
-        finally { session.Cancel(); }
+        finally
+        {
+            try { session.Cancel(); }
+            catch (ObjectDisposedException) { } // the session already ended
+        }
     }) { IsBackground = true, Name = "ipad-reader" };
     reader.Start();
 
